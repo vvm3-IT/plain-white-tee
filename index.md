@@ -21,6 +21,6 @@ features:
     details: Shop-first vs fit-first approaches, five user stories with observable checks, and a simulated checkout backed by SQLite.
     link: /project-process#_2-plan
   - title: Feedback
-    details: Peer reviews in issues #1 and #2, with decisions, linked commits, and verification.
+    details: "Peer reviews in issues #1 and #2, with decisions, linked commits, and verification."
     link: /project-process#peer-feedback-in-class-1
 ---
