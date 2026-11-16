@@ -101,7 +101,7 @@ Because only order changes, a preference can be linked to order, not visuals. Th
 | ID | User story | Essential feature | Observable check |
 | --- | --- | --- | --- |
 | S1 | As a lifter with a big chest and shoulders, I want measurements next to sizes so I can pick one that won't be tight. | F1: Measurement table (chest, length, shoulder per S–XL) beside a required size selector | Open the fit info, close it; the selected size is still selected. Table shows 4 sizes × 3 measurements, labeled "classroom estimates." |
-| S2 | As a lifter who dislikes promo noise, I want one plain total so I know what I'm paying. | F2: Quantity 1–5 and an order summary using the server's $28 price | Size M, quantity 2 → summary shows "M × 2 = $56," shipping and tax "$0 (demo)." No discount codes or banners appear. |
+| S2 | As a lifter who dislikes promo noise, I want one plain total so I know what I'm paying. | F2: Quantity 1–5 and an order summary using the server's $28 price | Size M, quantity 2 → summary shows "M × 2 = $56," shipping and tax "$0 (demo)." Change quantity to 1 → total updates to "$28." No discount codes or banners appear. |
 | S3 | As a shopper, I want checkout to stop me if I forgot something so I don't submit a wrong order. | F3: Validation for size, quantity and email | No size → message "Choose a size" and no order is saved. Bad email (`abc`) → error. Quantity 6 → rejected. |
 | S4 | As a shopper, I want a clear confirmation so I know the simulated order went through. | F4: Simulated checkout saves to **SQLite** and returns a reference (e.g. `QR-…`) | Valid order shows "Demo order — no payment taken" and a reference. Stop the server, restart, reload: the reference still appears in Demo order history. |
 | S5 | As a lifter, I want the training intention to stay optional so I'm not pushed. | F5: Intention chooser separate from the bag | Pick "Stay consistent": message changes, bag count stays the same, checkout still works without choosing one. |
@@ -125,15 +125,15 @@ Real payments, accounts, discount codes, multiple colors/products, reviews (unti
 
 Measurements and $28 price are classroom assumptions. Shirt image is a concept, not stock. Whether lifters want fit-first or shop-first is unknown until peer testing.
 
-### Peer feedback (in class, Nov 17)
+### Peer feedback (in class)
 
-- Reviewer: _[name / GitHub username]_
-- Story they explained back and how they'd check it: _[ ]_
-- Useful question they asked: _[ ]_
-- Issue: _[#2 link]_
-- My decision (accept / investigate / defer / decline) and why: _[ ]_
-- Change (commit referencing `#2`): _[ ]_
-- Verification / reviewer re-check: _[ ]_
+- Reviewer: Seaf Elsayed / seafelsayed
+- Story they explained back and how they'd check it: S2. A lifter who finds promos distracting wants to see exactly what the order costs. Seaf would select M, quantity 2, and check the summary shows "M × 2 = $56," shipping and tax "$0 (demo)," and no discount fields or promo banners.
+- Useful suggestion: Add a step that changes quantity from 2 to 1 and checks the total updates to $28.
+- Issue: [#2 Peer review: S2 plain total check](https://github.com/vvm3-IT/plain-white-tee/issues/2)
+- My decision: Accept. The old check only proved the total was right once. Changing the quantity proves the summary recalculates when the shopper changes their mind, which a plain, trustworthy total needs.
+- Change: Added the quantity-change step to the S2 observable check (commit: `Add quantity-change step to S2 check (#2)`).
+- Verification: Re-read the S2 row after the change; it now covers both totals ($56 and $28). Asked Seaf in issue #2 to re-read the updated S2 check.
 
 ### AI assistance
 
