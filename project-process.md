@@ -62,3 +62,79 @@ All three checked **Nov 9, 2026**.
 - Is the beginner (Persona 2) actually the bigger gap, since Gymshark and YoungLA already target bodybuilders heavily?
 - Would a fit guide for muscular builds be the first Plan feature?
 - Confirm the visual notes by opening each site myself.
+
+## 2. Plan
+
+**Goal:** An experienced lifter can check fit for a muscular build, choose a size, see one plain total, and finish a simulated order, with no hype, discounts or pressure.
+
+**Prototype I'm building on:** [is117-brand-studio](https://github.com/vvm3-IT/is117-brand-studio) (BRAND-001, merged in [PR #2](https://github.com/vvm3-IT/is117-brand-studio/pull/2)). It already has the storefront, size selector S–XL, temporary demo bag, live style guide and logo. Brand decisions are in its [SPEC.md](https://github.com/vvm3-IT/is117-brand-studio/blob/main/SPEC.md); I reuse them here instead of repeating them.
+
+### Brand brief (carried forward)
+
+- **Audience / need:** Experienced lifter (Persona 1) who wants a plain shirt and worries about fit across the chest and shoulders. Beginner (Persona 2) is the check: the page shouldn't feel cold or exclusive.
+- **Promise:** "A quiet reminder to show up and put in the work."
+- **Archetype and voice:** Hero; calm, determined, encouraging. Hero line held steady in A and B: "Show up. Put in the reps." / "A quiet reminder to show up and put in the work." / action "Choose your size."
+- **Logo and style guide:** [wordmark.svg](https://github.com/vvm3-IT/is117-brand-studio/blob/main/public/assets/wordmark.svg) · [styleguide.html](https://github.com/vvm3-IT/is117-brand-studio/blob/main/public/styleguide.html). Georgia headings, system sans body, warm paper, sage and lavender.
+- **Visual source:** Wolfgang Weingart, *The Swiss Poster 1900–1984*, 1983 ([LACMA](https://collections.lacma.org/object/207620)) → layered paper fields behind the shirt, used in **both** versions. Modernist option (Müller-Brockmann, Musica Viva) was the rejected alternative.
+
+| Principle | Actual page element | Why it helps the lifter | Limit |
+| --- | --- | --- | --- |
+| Reciprocity | Free pre-session ritual: pause, name one reason to show up | Useful before training whether or not they buy | Usefulness is a hypothesis; no effect on orders measured |
+| Commitment & consistency | Optional intention chooser ("Stay consistent") | Connects the shirt to a goal they chose themselves | Never adds to the bag or blocks checkout; no effect measured |
+
+**Not doing:** invented reviews or counts, "Last Chance"/countdowns, stacked discounts, unsupported fabric or fit claims.
+
+### Two approaches (same shirt, price, hero copy and checkout)
+
+| | A — Shop first | B — Fit first |
+| --- | --- | --- |
+| First thing shown | Hero, then $28 price, size selector and "Check fit" link together | Hero, then a short "Fit for a trained build" note with the measurement table, then the same selector |
+| Order | Buy controls → fit guide (expandable) → ritual → order summary → checkout | Fit note → buy controls → ritual → order summary → checkout |
+| Why try it | A returning lifter who knows their size wants to act fast | Fit was the uncertainty in Research; a lifter who's been burned by tight shoulders may want it answered first |
+| What changes | Information order only. Both use the layered visual, same copy, data and code. |
+| How I'll compare | Give a peer the same task ("buy two M shirts") in both; note where they hesitate and whether they find fit info without help. |
+
+Because only order changes, a preference can be linked to order, not visuals. That's still one peer, not customer research.
+
+### User stories, features and checks (shared by A and B)
+
+| ID | User story | Essential feature | Observable check |
+| --- | --- | --- | --- |
+| S1 | As a lifter with a big chest and shoulders, I want measurements next to sizes so I can pick one that won't be tight. | F1: Measurement table (chest, length, shoulder per S–XL) beside a required size selector | Open the fit info, close it; the selected size is still selected. Table shows 4 sizes × 3 measurements, labeled "classroom estimates." |
+| S2 | As a lifter who dislikes promo noise, I want one plain total so I know what I'm paying. | F2: Quantity 1–5 and an order summary using the server's $28 price | Size M, quantity 2 → summary shows "M × 2 = $56," shipping and tax "$0 (demo)." No discount codes or banners appear. |
+| S3 | As a shopper, I want checkout to stop me if I forgot something so I don't submit a wrong order. | F3: Validation for size, quantity and email | No size → message "Choose a size" and no order is saved. Bad email (`abc`) → error. Quantity 6 → rejected. |
+| S4 | As a shopper, I want a clear confirmation so I know the simulated order went through. | F4: Simulated checkout saves to **SQLite** and returns a reference (e.g. `QR-…`) | Valid order shows "Demo order — no payment taken" and a reference. Stop the server, restart, reload: the reference still appears in Demo order history. |
+| S5 | As a lifter, I want the training intention to stay optional so I'm not pushed. | F5: Intention chooser separate from the bag | Pick "Stay consistent": message changes, bag count stays the same, checkout still works without choosing one. |
+
+**Priority:** F1–F4 essential; F5 already exists and just needs to keep passing.
+
+### Simulated checkout and SQLite backend
+
+- **Code:** Reuse the course [Campus Cotton SQLite starter](https://kaw393939.github.io/is117-demo-days/examples/submissions/run-examples.html) (`server.mjs` with `node:sqlite`, Node 24+), merged into my brand-studio `server.mjs`. I'll record what I changed.
+- **Tables:** `products(slug, price)` seeded with `quiet-reps-tee, 2800` (cents); `orders(id, reference, size, quantity, total_cents, version, created_at)`.
+- **Routes:** `POST /api/orders` validates size ∈ S/M/L/XL, quantity 1–5, email format; computes total from the **server** price (never trusts the browser total); returns the reference. `GET /api/orders` lists recent references for Demo order history.
+- **Data rules:** Synthetic email only; it is validated but **not stored**. No payment fields. `version` records A or B.
+- **States:** missing input → error, nothing saved; saving → button disabled; success → reference shown; save failure → error shown, no fake success.
+- **Run check:** `node server.mjs` → page says it's using SQLite → order saved → restart → same reference found. A public GitHub Pages preview alone does not count as SQLite.
+
+### Deferred
+
+Real payments, accounts, discount codes, multiple colors/products, reviews (until real ones exist), shipping calculation, deployment of the SQLite server.
+
+### Limits
+
+Measurements and $28 price are classroom assumptions. Shirt image is a concept, not stock. Whether lifters want fit-first or shop-first is unknown until peer testing.
+
+### Peer feedback (in class, Nov 17)
+
+- Reviewer: _[name / GitHub username]_
+- Story they explained back and how they'd check it: _[ ]_
+- Useful question they asked: _[ ]_
+- Issue: _[#2 link]_
+- My decision (accept / investigate / defer / decline) and why: _[ ]_
+- Change (commit referencing `#2`): _[ ]_
+- Verification / reviewer re-check: _[ ]_
+
+### AI assistance
+
+AI (Claude) drafted this Plan from my Research and Brand Studio work. Varnit helped shape the plan, reviewed each choice (approaches, user stories, checks and SQLite plan), and accepted them.
