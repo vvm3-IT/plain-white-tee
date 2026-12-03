@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiet Reps | Demo storefront</title>
+<link rel="stylesheet" href="store.css">
+<script type="module" src="store.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <a href="../build-ab.html"><img src="assets/wordmark.svg" alt="Quiet Reps" width="175" height="26"></a>
+  <nav aria-label="Storefront layouts">
+    <a id="layout-a" href="?layout=a">A · Shop first</a>
+    <a id="layout-b" href="?layout=b">B · Fit first</a>
+    <a href="#history">Order history</a>
+  </nav>
+</header>
+<main class="wrap" id="main">
+  <section class="hero">
+    <figure><img src="assets/white-shirt.svg" alt="Concept illustration of a plain white T-shirt" width="800" height="880"></figure>
+    <div>
+      <p class="kicker">Quiet Reps · Plain white tee</p>
+      <h1>Show up.<br>Put in the reps.</h1>
+      <p>A quiet reminder to show up and put in the work.</p>
+      <a class="button" href="#shop">Choose your size</a>
+    </div>
+  </section>
+  <form id="order" novalidate>
+    <div class="options" id="shop">
+      <section class="panel" id="buy">
+        <h2>Choose your size</h2>
+        <p id="price"></p>
+        <label for="size">Size</label>
+        <select name="size" id="size" required><option value="">Choose a size</option></select>
+        <label for="quantity">Quantity</label>
+        <input name="quantity" id="quantity" type="number" min="1" max="5" step="1" value="1" required>
+        <button class="link" type="button" id="check-fit">Check fit</button>
+      </section>
+      <details class="panel" id="fit">
+        <summary>Fit for a trained build</summary>
+        <p>Compare chest width and shoulder width against a tee you already wear. Measure it laid flat.</p>
+        <table>
+          <caption>Classroom estimates in inches</caption>
+          <thead><tr><th scope="col">Size</th><th scope="col">Chest</th><th scope="col">Length</th><th scope="col">Shoulder</th></tr></thead>
+          <tbody id="measurements"></tbody>
+        </table>
+      </details>
+    </div>
+    <section class="panel ritual">
+      <h2>Set your intention</h2>
+      <p>Before your session, pause and name one reason to show up. Take it into your first rep.</p>
+      <label for="intention">Training intention (optional)</label>
+      <select id="intention"><option value="">Choose an intention</option><option>Stay consistent</option><option>Make time for myself</option><option>Keep learning</option></select>
+      <p id="intention-message" role="status">Your reason can be simple.</p>
+    </section>
+    <div class="checkout">
+      <section class="panel">
+        <h2>Order summary</h2>
+        <p id="summary" aria-live="polite"></p>
+        <dl><div><dt>Shipping</dt><dd>$0 (demo)</dd></div><div><dt>Tax</dt><dd>$0 (demo)</dd></div><div class="total"><dt>Total</dt><dd id="total" aria-live="polite"></dd></div></dl>
+      </section>
+      <section class="panel">
+        <h2>Demo checkout</h2>
+        <p>Use a fake email for this classroom demo. No payment is taken. Order history stays in this browser.</p>
+        <label for="email">Demo email</label>
+        <input name="email" id="email" type="email" placeholder="lifter@example.com" autocomplete="off" required>
+        <button class="button" type="submit">Place demo order</button>
+        <p id="error" role="alert" hidden></p>
+        <p id="confirmation" role="status"></p>
+      </section>
+    </div>
+  </form>
+  <section id="history" class="panel">
+    <h2>Demo order history</h2>
+    <ul id="orders"></ul>
+    <p id="history-status"></p>
+  </section>
+</main>
+<footer class="wrap"><a href="../build-ab.html">Build A/B project record</a></footer>
+</body>
+</html>
