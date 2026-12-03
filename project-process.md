@@ -138,3 +138,7 @@ Measurements and $28 price are classroom assumptions. Shirt image is a concept, 
 ### AI assistance
 
 AI (Claude) drafted this Plan from my Research and Brand Studio work. Varnit helped shape the plan, reviewed each choice (approaches, user stories, checks and SQLite plan), and accepted them.
+
+## 3. Build A/B
+
+[Build A/B](./build-ab) links to both deployed versions, repository setup, browser checks and demo receipts, and the provisional launch choice with peer review status.
