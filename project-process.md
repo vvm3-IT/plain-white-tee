@@ -142,3 +142,7 @@ AI (Claude) drafted this Plan from my Research and Brand Studio work. Varnit hel
 ## 3. Build A/B
 
 [Build A/B](./build-ab) links to both deployed versions, repository setup, browser checks and demo receipts, and the provisional launch choice with peer review status.
+
+## 4. Improve
+
+[Improve](./improve) links to both storefront versions, the repository, and the Review 4 peer feedback request and revision status.
